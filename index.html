@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта! 💐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none;
+        }
+
+        body {
+            font-family: 'Segoe Script', 'Comic Sans MS', cursive;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 50%, #ffd6e7 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Кастомный курсор-сердечко */
+        .cursor-heart {
+            width: 30px;
+            height: 30px;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            animation: pulse 0.6s ease-in-out infinite;
+        }
+
+        .cursor-heart::before,
+        .cursor-heart::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 24px;
+            background: #ff1493;
+            border-radius: 15px 15px 0 0;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor-heart::before {
+            transform: translate(-50%, -50%) rotate(-45deg);
+            transform-origin: center;
+        }
+
+        .cursor-heart::after {
+            transform: translate(-50%, -50%) rotate(45deg);
+            transform-origin: center;
+        }
+
+        .cursor-heart-small {
+            width: 15px;
+            height: 15px;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.6;
+            transform: translate(-50%, -50%);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        /* Плавающие сердечки на фоне */
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart-bg {
+            position: absolute;
+            font-size: 30px;
+            animation: float-up 10s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Основной контейнер */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Заголовок */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: bounce-in 1.5s ease;
+        }
+
+        @keyframes bounce-in {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .title {
+            font-size: 4em;
+            background: linear-gradient(45deg, #ff1493, #ff69b4, #ff1493);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shine 3s linear infinite;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* Карточка с поздравлением */
+        .greeting-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(255, 20, 147, 0.2);
+            margin-bottom: 30px;
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slide-up 1s ease forwards 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes slide-up {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .greeting-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,182,193,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .greeting-text {
+            font-size: 1.5em;
+            line-height: 2;
+            color: #5a3d5c;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .greeting-text p {
+            margin-bottom: 20px;
+            animation: fade-in 1s ease;
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Цветы CSS */
+        .flowers-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .flower {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        .flower:nth-child(2) { animation-delay: 0.5s; }
+        .flower:nth-child(3) { animation-delay: 1s; }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .petal {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50% 50% 0 50%;
+            transform-origin: bottom right;
+            animation: bloom 2s ease-out;
+        }
+
+        @keyframes bloom {
+            0% { transform: scale(0) rotate(0deg); }
+            100% { transform: scale(1) rotate(45deg); }
+        }
+
+        .flower:nth-child(1) .petal { background: #ff69b4; }
+        .flower:nth-child(2) .petal { background: #ff1493; }
+        .flower:nth-child(3) .petal { background: #ffb6c1; }
+
+        /* Кнопка */
+        .btn-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .magic-btn {
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255, 20, 147, 0.4);
+            transition: all 0.3s ease;
+            font-family: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .magic-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .magic-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .magic-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.6);
+        }
+
+        .magic-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        /* Дополнительное поздравление */
+        .extra-greeting {
+            display: none;
+            background: linear-gradient(135deg, #fff5f8, #ffe0eb);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 10px 40px rgba(255, 20, 147, 0.2);
+            animation: zoom-in 0.5s ease;
+            border: 3px solid #ffb6c1;
+        }
+
+        @keyframes zoom-in {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .extra-greeting.show {
+            display: block;
+        }
+
+        .extra-greeting h3 {
+            color: #ff1493;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .extra-greeting p {
+            color: #5a3d5c;
+            font-size: 1.2em;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        /* Конфетти канвас */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .title { font-size: 2.5em; }
+            .greeting-text { font-size: 1.2em; }
+            .greeting-card { padding: 25px; }
+            .flower { width: 70px; height: 70px; }
+        }
+
+        /* Мерцающие звёздочки */
+        .sparkle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle-animation 1s ease-out forwards;
+            z-index: 9998;
+        }
+
+        @keyframes sparkle-animation {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Канвас для конфетти -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Плавающие сердечки -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Курсор-сердечко -->
+    <div class="cursor-heart" id="cursorHeart"></div>
+    <div class="cursor-heart-small" id="cursorHeartSmall"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="title">💐 С 8 Марта! 💐</h1>
+        </div>
+
+        <div class="greeting-card">
+            <div class="flowers-container">
+                <div class="flower" id="flower1"></div>
+                <div class="flower" id="flower2"></div>
+                <div class="flower" id="flower3"></div>
+            </div>
+
+            <div class="greeting-text">
+                <p>🌸 Мамочка любимая,<br>С праздником тебя!</p>
+                <p>Ты самая красивая,<br>Хорошая моя.</p>
+                <p>Пусть в этот день весенний,<br>На сердце будет свет,</p>
+                <p>Пусть будет настроение,<br>Дороже тебя нет! 💕</p>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button class="magic-btn" onclick="showExtraGreeting()">
+                ✨ Нажми для сюрприза ✨
+            </button>
+        </div>
+
+        <div class="extra-greeting" id="extraGreeting">
+            <h3>🌺 Ещё одно поздравление! 🌺</h3>
+            <p>
+                Желаю тебе бесконечного счастья,<br>
+                Здоровья крепкого, как алмаз,<br>
+                Улыбок ярких каждый день,<br>
+                И пусть сбываются мечты!<br><br>
+                Ты заслуживаешь всего самого прекрасного!<br>
+                С Международным женским днём! 💖🌹
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Курсор-сердечко
+        const cursorHeart = document.getElementById('cursorHeart');
+        const cursorHeartSmall = document.getElementById('cursorHeartSmall');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+        let smallCursorX = 0, smallCursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            createSparkle(mouseX, mouseY);
+        });
+
+        function animateCursor() {
+            // Плавное следование основного курсора
+            cursorX += (mouseX - cursorX) * 0.2;
+            cursorY += (mouseY - cursorY) * 0.2;
+            cursorHeart.style.left = cursorX + 'px';
+            cursorHeart.style.top = cursorY + 'px';
+
+            // Маленький курсор с задержкой
+            smallCursorX += (mouseX - smallCursorX) * 0.1;
+            smallCursorY += (mouseY - smallCursorY) * 0.1;
+            cursorHeartSmall.style.left = smallCursorX + 'px';
+            cursorHeartSmall.style.top = smallCursorY + 'px';
+
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Создание мерцающих звёздочек
+        function createSparkle(x, y) {
+            if (Math.random() > 0.9) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = x + (Math.random() - 0.5) * 40 + 'px';
+                sparkle.style.top = y + (Math.random() - 0.5) * 40 + 'px';
+                sparkle.style.background = `hsl(${Math.random() * 60 + 300}, 100%, 70%)`;
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        }
+
+        // Плавающие сердечки на фоне
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            const hearts = ['💖', '💕', '💗', '💓', '💝', '🌸', '🌺', '🌹'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 5 + 8) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 13000);
+            }, 500);
+        }
+        createFloatingHearts();
+
+        // Создание цветов
+        function createFlower(elementId) {
+            const flower = document.getElementById(elementId);
+            const petalCount = 6;
+            
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.transform = `rotate(${i * 60}deg) translate(10px, 10px)`;
+                petal.style.animationDelay = (i * 0.1) + 's';
+                flower.appendChild(petal);
+            }
+            
+            // Центр цветка
+            const center = document.createElement('div');
+            center.style.position = 'absolute';
+            center.style.width = '20px';
+            center.style.height = '20px';
+            center.style.background = '#ffd700';
+            center.style.borderRadius = '50%';
+            center.style.top = '50%';
+            center.style.left = '50%';
+            center.style.transform = 'translate(-50%, -50%)';
+            center.style.zIndex = '10';
+            flower.appendChild(center);
+        }
+
+        createFlower('flower1');
+        createFlower('flower2');
+        createFlower('flower3');
+
+        // Конфетти система
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let confetti = [];
+        const confettiColors = ['#ff1493', '#ff69b4', '#ffb6c1', '#ffd700', '#ff6347', '#ff8c00'];
+
+        class Confetti {
+            constructor(x, y) {
+                this.x = x || Math.random() * canvas.width;
+                this.y = y || -10;
+                this.size = Math.random() * 10 + 5;
+                this.speedY = Math.random() * 3 + 2;
+                this.speedX = Math.random() * 2 - 1;
+                this.color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 10 - 5;
+                this.shape = Math.random() > 0.5 ? 'circle' : 'square';
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.fillStyle = this.color;
+                
+                if (this.shape === 'circle') {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                }
+                
+                ctx.restore();
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            confetti = confetti.filter(p => p.y < canvas.height + 10);
+            confetti.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            
+            requestAnimationFrame(animateConfetti);
+        }
+        animateConfetti();
+
+        function explodeConfetti(x, y) {
+            for (let i = 0; i < 100; i++) {
+                const p = new Confetti(x, y);
+                p.speedY = Math.random() * 10 - 5;
+                p.speedX = Math.random() * 10 - 5;
+                confetti.push(p);
+            }
+        }
+
+        // Показ дополнительного поздравления
+        function showExtraGreeting() {
+            const extraGreeting = document.getElementById('extraGreeting');
+            extraGreeting.classList.add('show');
+            
+            // Взрыв конфетти
+            explodeConfetti(window.innerWidth / 2, window.innerHeight / 2);
+            
+            // Дополнительные взрывы
+            setTimeout(() => explodeConfetti(window.innerWidth * 0.3, window.innerHeight * 0.4), 200);
+            setTimeout(() => explodeConfetti(window.innerWidth * 0.7, window.innerHeight * 0.4), 400);
+            setTimeout(() => explodeConfetti(window.innerWidth / 2, window.innerHeight * 0.3), 600);
+            
+            // Прокрутка к поздравлению
+            setTimeout(() => {
+                extraGreeting.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+
+        // Автоматическое создание конфетти сверху
+        setInterval(() => {
+            if (confetti.length < 150) {
+                confetti.push(new Confetti());
+            }
+        }, 200);
+
+        // Изменение размера канваса
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Эффект при клике
+        document.addEventListener('click', (e) => {
+            explodeConfetti(e.clientX, e.clientY);
+        });
+
+        // Парящий эффект для карточки
+        document.addEventListener('mousemove', (e) => {
+            const card = document.querySelector('.greeting-card');
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = (y - centerY) / 20;
+            const rotateY = (centerX - x) / 20;
+            
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+    </script>
+</body>
+</html>
